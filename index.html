@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+###############################################################################
+# index.html - JavaScript Alarm Clock (page layout)
+#
+# Author:      Brendan Bay
+# Description: The page for the alarm clock. It shows the current time and
+#              two other time zones, a wake-up alarm, a nap alarm, a sound
+#              picker (with the option to add your own sound), and a
+#              stopwatch. All behavior is in alarm.js.
+#
+# Usage:       Open this file in a web browser (keep alarm.js next to it).
+###############################################################################
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alarm Clock</title>
+
+    <!-- Basic styling so the page is readable. Kept simple on purpose. -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e2e;
+            color: #f0f0f0;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        h1 { text-align: center; }
+        .box {
+            background: #2b2b3d;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .big-time  { font-size: 48px; text-align: center; margin: 5px 0; }
+        .zones     { display: flex; gap: 15px; }
+        .zones .box { flex: 1; text-align: center; }
+        .zone-time { font-size: 26px; margin-top: 8px; }
+        .row       { margin: 8px 0; }
+        .status    { color: #9fd99f; font-size: 14px; }
+        button     { padding: 6px 12px; margin-right: 5px; cursor: pointer; }
+        #ringingBanner {
+            display: none;          /* hidden until an alarm goes off */
+            background: #c0392b;
+            text-align: center;
+            font-size: 24px;
+        }
+        #stopwatchDisplay { font-size: 40px; text-align: center; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Alarm Clock</h1>
+
+    <!-- ===== Ringing banner (shown when an alarm goes off) ===== -->
+    <div id="ringingBanner" class="box">
+        <p id="ringingText">Alarm!</p>
+        <button id="stopAlarmButton">Stop Alarm</button>
+    </div>
+
+    <!-- ===== Current local time ===== -->
+    <div class="box">
+        <div>Your time</div>
+        <div id="localTime" class="big-time">--:--:--</div>
+    </div>
+
+    <!-- ===== Two other time zones ===== -->
+    <div class="zones">
+        <div class="box">
+            <select id="zone1Select">
+                <option value="America/New_York" selected>New York</option>
+                <option value="America/Los_Angeles">Los Angeles</option>
+                <option value="Europe/London">London</option>
+                <option value="Europe/Paris">Paris</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Asia/Kolkata">India</option>
+                <option value="Australia/Sydney">Sydney</option>
+                <option value="UTC">UTC</option>
+            </select>
+            <div id="zone1Time" class="zone-time">--:--:--</div>
+        </div>
+        <div class="box">
+            <select id="zone2Select">
+                <option value="America/New_York">New York</option>
+                <option value="America/Los_Angeles">Los Angeles</option>
+                <option value="Europe/London" selected>London</option>
+                <option value="Europe/Paris">Paris</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Asia/Kolkata">India</option>
+                <option value="Australia/Sydney">Sydney</option>
+                <option value="UTC">UTC</option>
+            </select>
+            <div id="zone2Time" class="zone-time">--:--:--</div>
+        </div>
+    </div>
+
+    <!-- ===== Wake-up alarm ===== -->
+    <div class="box">
+        <h2>Wake-Up Alarm</h2>
+        <div class="row">
+            Time: <input type="time" id="wakeTime">
+            Sound: <select id="wakeSound" class="sound-select"></select>
+        </div>
+        <div class="row">
+            <button id="wakeSetButton">Set Alarm</button>
+            <button id="wakeClearButton">Turn Off</button>
+            <button id="wakeTestButton">Test Sound</button>
+        </div>
+        <div id="wakeStatus" class="status">Alarm is off.</div>
+    </div>
+
+    <!-- ===== Nap alarm ===== -->
+    <div class="box">
+        <h2>Nap Alarm</h2>
+        <div class="row">
+            Time: <input type="time" id="napTime">
+            Sound: <select id="napSound" class="sound-select"></select>
+        </div>
+        <div class="row">
+            <button id="napSetButton">Set Alarm</button>
+            <button id="napClearButton">Turn Off</button>
+            <button id="napTestButton">Test Sound</button>
+        </div>
+        <div id="napStatus" class="status">Alarm is off.</div>
+    </div>
+
+    <!-- ===== Add your own sound ===== -->
+    <div class="box">
+        <h2>Add Your Own Sound</h2>
+        <div class="row">
+            <input type="file" id="soundFileInput" accept="audio/*">
+        </div>
+        <div id="soundStatus" class="status">Pick an audio file (MP3, WAV, etc.) to add it to the sound lists.</div>
+    </div>
+
+    <!-- ===== Stopwatch ===== -->
+    <div class="box">
+        <h2>Stopwatch</h2>
+        <div id="stopwatchDisplay">00:00:00.00</div>
+        <div class="row" style="text-align: center;">
+            <button id="swStartButton">Start</button>
+            <button id="swStopButton">Stop</button>
+            <button id="swResetButton">Reset</button>
+        </div>
+    </div>
+
+    <!-- All of the program logic lives in this file. -->
+    <script src="alarm.js"></script>
+</body>
+</html>
